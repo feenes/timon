@@ -142,6 +142,15 @@ def complete_hosts(cfg):
     hosts = cfg['hosts']
     # schedules = cfg['schedules']
     for host in hosts.values():
+        if 'tags' in host:
+            tags = host['tags']
+            if tags is None:
+                host['tags'] = []
+            elif not isinstance(tags, list) or not all(
+                    isinstance(tag, str) and tag.strip() for tag in tags):
+                raise ConfigError(
+                    f"Host {host['name']!r}: tags must be a list of "
+                    "non-empty strings")
         if 'probes' not in host:
             host['probes'] = list(dict(probe=probe) for probe in dflt_probes)
             logger.debug("no probes specified for host %s. will use %r",
