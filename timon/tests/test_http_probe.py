@@ -31,7 +31,6 @@ def mk_dflt_args():
     return dict(
             name="probe1",
             host="srv1",
-            workdir=".",
             t_next=None,
             interval=120,
             failinterval=60,

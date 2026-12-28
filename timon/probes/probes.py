@@ -53,8 +53,8 @@ class Probe:
         self.done_cb = None
 
     def _init_check_args(self, kwargs):
-        # Still not really working, but intended to handle detection
-        # of bad kwargs (obsolete / typos)
+        # Subclasses consume their arguments before calling the base class.
+        # Only framework metadata may remain here.
         unhandled_args = {}
         kwargs.pop("extra", {})
 
@@ -64,7 +64,10 @@ class Probe:
             unhandled_args.pop(ok_arg, None)
 
         if unhandled_args:
-            logger.warning("unhandled init args %r", unhandled_args)
+            raise TypeError(
+                "Unknown init arguments for probe %r: %s"
+                % (self.name, ", ".join(sorted(unhandled_args)))
+            )
 
     def get_resource(self):
         cls = self.__class__
