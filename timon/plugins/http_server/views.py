@@ -213,6 +213,7 @@ async def get_hosts():
             "fullurl": null,
             "hostname": "c3363-ahnac-mhcare.xtremcloud.fr",
             "name": "AHNACPrls",
+            "tags": ["production", "web"],
             "other_data": {
                 "product_level": "PROD",
                 "srv_type": "MHCARE"
@@ -238,12 +239,13 @@ async def get_hosts():
     for name, host_cfg in config["hosts"].items():
         host_data = {
             "addr": host_cfg["addr"],
-            "fullurl": host_cfg["fullurl"],
-            "hostname": host_cfg["hostname"],
+            "fullurl": host_cfg.get("fullurl"),
+            "hostname": host_cfg.get("hostname"),
             "name": name,
-            "other_data": host_cfg["other_data"],
+            "other_data": host_cfg.get("other_data", {}),
+            "tags": host_cfg.get("tags") or [],
             "probes": [],
-            "uid": host_cfg["uid"],
+            "uid": host_cfg.get("uid"),
         }
         for probename in host_cfg["probes"]:
             host_data["probes"].append(
