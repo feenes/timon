@@ -50,6 +50,11 @@ Configuration
 
 The config file format is not documented, but here at least one config_example_
 
+Unknown probe parameters (for example, a misspelled ``timeout``) stop Timon
+when the probe is instantiated, rather than being ignored with a warning.
+The error identifies the probe and the unrecognised parameter names.
+Custom metadata can be stored in the probe's ``extra`` mapping.
+
 
 For Probe Developpers
 ========================
